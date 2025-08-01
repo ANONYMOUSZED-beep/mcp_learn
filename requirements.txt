@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+llama-cpp-python
+gradio
+requests
+flask
+pydantic

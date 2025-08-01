@@ -1,0 +1,20 @@
+<div>
+  <h3>Ask AI for Recipe Help</h3>
+  <input type="text" id="userPrompt" placeholder="Ask for recipe ideas..." />
+  <button onclick="askAI()">Ask</button>
+  <p id="aiResponse"></p>
+</div>
+<script>
+  async function askAI() {
+    const prompt = document.getElementById("userPrompt").value;
+    const res = await fetch("/ask-ai", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await res.json();
+    document.getElementById("aiResponse").innerText = data.response;
+  }
+</script>
